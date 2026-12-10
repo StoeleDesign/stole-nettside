@@ -3,8 +3,8 @@
   "navn": "Lille Bønne",
   "merke": "Prosjekt 0021",
   "seo_tittel": "Lille Bønne: emballasje og identitet for et kaffebrenneri | STØLE",
-  "seo_beskrivelse": "Ordmerke, emballasje og illustrasjoner for Lille Bønne, et lite lokalt kaffebrenneri og kaffebar. Tre kaffer, tre kvinner tegnet i art deco.",
-  "ingress": "Emballasje og identitet for et lite, lokalt kaffebrenneri og kaffebar. Tre kaffer, tre kvinner.",
+  "seo_beskrivelse": "Emballasje og identitet for Lille Bønne, et lite lokalt kaffebrenneri og kaffebar. Hver kaffe fikk sin egen personlighet, tegnet i art deco.",
+  "ingress": "Et lite, lokalt kaffebrenneri og kaffebar som ville presentere kaffene sine på en mer personlig og morsom måte. Tre kaffer, tre kvinner.",
   "toppbilde": {
     "bilde": "lille-bonne-hero",
     "bredder": [
@@ -16,7 +16,7 @@
   "fakta": [
     {
       "navn": "Kunde",
-      "tekst": "Lille Bønne (selvinitiert konsept, fiktiv kunde)"
+      "tekst": "Lille Bønne, lokalt kaffebrenneri og kaffebar"
     },
     {
       "navn": "Leveranse",
@@ -30,15 +30,15 @@
   "seksjoner": [
     {
       "tittel": "Oppdraget",
-      "tekst": "Oppdraget var å lage nye etiketter til de tre kaffesortene, og utvikle dem til en hel merkevare. Posene skulle fungere hver for seg i hylla, og sammen som én familie."
+      "tekst": "Lille Bønne ville ha nye etiketter til de tre kaffene sine, og en merkevare som henger sammen. Jeg skulle lage poser som fungerer hver for seg i hylla, og som en familie når de står side om side."
     },
     {
       "tittel": "Utfordringen",
-      "tekst": "Kaffeposer ligner ofte på hverandre: brunt papir, en etikett, et land og noen smaksnotater. For et lite brenneri som også er byens kaffebar, er posen ofte det første kunden tar med seg hjem. Den må være lett å huske, og lett å velge riktig fra."
+      "tekst": "De fleste kaffeposer ser ganske like ut: brunt papir, en etikett, et land og noen smaksnotater. Men for et lite brenneri som også er byens kaffebar, er posen ofte det første kunden tar med seg hjem. Den må være lett å huske, og lett å velge riktig fra."
     },
     {
       "tittel": "Ideen",
-      "tekst": "Hver kaffe fikk sin egen personlighet. Smaken er oversatt til en kvinne tegnet i art deco, inspirert av plakater og emballasje fra trettitallet. Du ser hvilken kaffe det er på holdningen hennes, før du leser navnet."
+      "tekst": "Jeg ga hver kaffe sin egen personlighet, hentet fra smaken i bønnene. Posene er tegnet i art deco, inspirert av gamle plakater og emballasje fra trettitallet, og hver kaffe ble en kvinne. Du ser hvilken kaffe det er på holdningen hennes, før du har lest navnet."
     }
   ],
   "galleri": [

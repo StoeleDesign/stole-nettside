@@ -1010,7 +1010,7 @@ fieldset.brief__felt > legend { margin-bottom: 10px; }
   .s-case-tekst__rad { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 759px) {
-  .s-case-topp__bilde img { height: auto; aspect-ratio: 4 / 3; }
+  .s-case-topp__bilde img { height: auto; aspect-ratio: 3 / 2; object-position: 50% 50%; }
   .case-bilde, .case-bilde--flip { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .case-bilde--flip .case-bilde__bilde { order: 0; }
   .case-bilde--flip .case-bilde__tekst { justify-self: start; }
