@@ -8,10 +8,10 @@
   "toppbilde": {
     "bilde": "ungstemme-topp",
     "bredder": [
-      950,
-      1900
+      1200,
+      2400
     ],
-    "alt": "Forsiden til UngStemme ved siden av et oppslag om kultur og fritid fra planen."
+    "alt": "Forsiden til UngStemme ved siden av oppslaget om kultur og fritid."
   },
   "fakta": [
     {
@@ -61,8 +61,8 @@
       "type": "bilde",
       "bilde": "ungstemme-oppslag",
       "bredder": [
-        700,
-        1093
+        1100,
+        2200
       ],
       "bredde": "full",
       "alt": "Oppslag fra UngStemme om kultur og fritid, med tekst på venstre side og en illustrasjon i lag av papir på høyre side.",
@@ -77,27 +77,27 @@
           "bilde": "ungstemme-forside",
           "bredder": [
             600,
-            832
+            1200
           ],
           "navn": "Forsiden",
           "tekst": "Navnet står stort og alene. Det skal være lett å kjenne igjen på et bord fullt av sakspapirer.",
           "alt": "Forsiden til UngStemme, handlingsplanen til Tønsberg ungdomsråd."
         },
         {
-          "bilde": "ungstemme-side4",
+          "bilde": "ungstemme-side3",
           "bredder": [
             600,
-            1190
+            1200
           ],
           "navn": "Kultur og fritid",
-          "tekst": "Den andre siden i hvert tema er lista over hva ungdomsrådet vil at kommunen skal gjøre. Punkt for punkt, så det er lett å ta med seg inn i et møte.",
-          "alt": "En side fra UngStemme om kultur og fritid, med lista over hva ungdomsrådet vil at kommunen skal gjøre."
+          "tekst": "Hvert tema åpner med en side som forklarer hvorfor det betyr noe for unge. Illustrasjonen og fargen følger temaet, så du vet hvor du er bare ved å bla.",
+          "alt": "Side 3 i UngStemme, åpningssiden om kultur og fritid, med tekst til venstre og en illustrasjon av ansikter til høyre."
         },
         {
           "bilde": "ungstemme-bygg",
           "bredder": [
-            400,
-            521
+            600,
+            1200
           ],
           "navn": "Bygg og identitet",
           "tekst": "Siden handler om at Tønsberg skal se ut som Tønsberg, og ikke som en hvilken som helst by. Byen nederst på siden sier det samme uten ord.",
