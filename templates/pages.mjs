@@ -63,6 +63,11 @@ const harTavle = (navn) => fs.existsSync(path.join(root, 'src/img', `case-${navn
 // Bredder som finnes av et bilde i src/img (<navn>-<bredde>.jpg), minst først
 const bredderFor = (navn) => fs.readdirSync(path.join(root, 'src/img'))
   .map((f) => (f.match(new RegExp(`^${navn}-(\\d+)\\.jpg$`)) || [])[1]).filter(Boolean).map(Number).sort((a, b) => a - b);
+// Kortbilder som er tydelig bredere enn høye (over 1,2:1) vises i formatet 4:3
+const kortErBredt = (navn) => {
+  const b = bredderFor(`case-${navn}`); if (!b.length) return false;
+  try { const [w, h] = jpgStorrelse(fs.readFileSync(path.join(root, 'src/img', `case-${navn}-${b[b.length - 1]}.jpg`))); return h > 0 && w / h > 1.2; } catch { return false; }
+};
 const ogFor = (navn) => (fs.existsSync(path.join(root, 'src/img', `og-${navn}.jpg`)) ? `og-${navn}.jpg` : 'og.jpg');
 // Tjenesteområdet (kommuner/byer i site.json) som strukturerte data
 const omrader = (site) => (site.tjenesteomrade || []).filter(Boolean).map((name) => ({ '@type': 'AdministrativeArea', name }));
@@ -322,7 +327,7 @@ export const forside = (ctx, c) => {
       <div class="s-arbeid__band"><div class="wrap"><p class="label">${esc(c.arbeid.etikett)}</p></div></div>
       <div class="wrap"><h2 class="display" id="arbeid-tittel">${inline(c.arbeid.tittel)}</h2></div>
       ${c.arbeid.prosjekter.map((p, i) => `<article class="case${i % 2 ? ' case--flip' : ''}" aria-labelledby="case-${i}">
-        <div class="case__pic${harTavle(p.bilde) ? ' case__pic--tavle' : ` case__pic--${esc(p.bilde)}`}">
+        <div class="case__pic${harTavle(p.bilde) ? ' case__pic--tavle' : ` case__pic--${esc(p.bilde)}`}${kortErBredt(p.bilde) ? ' case__pic--bred' : ''}">
           ${harTavle(p.bilde)
             ? picture({ name: `case-${p.bilde}`, widths: [800, 1200, 1600, 2400], sizes: '(min-width: 760px) 48vw, 100vw', alt: p.bilde_alt, w: 1600, h: 1534 })
             : p.bilde === 'nordhagen'
@@ -690,6 +695,7 @@ export const caseside = (ctx, c) => {
       nr += 1;
       return `<div class="case-poser">
           ${x.tittel ? `<h2 class="label label--caps label--wine case-poser__tittel" id="del-${nr}">${esc(x.tittel)}</h2>` : ''}
+          ${x.tekst ? `<p class="case-poser__ingress">${inline(x.tekst)}</p>` : ''}
           ${(x.poser || []).map((g, i) => `<figure class="case-bilde${i % 2 ? ' case-bilde--flip' : ''}">
             ${caseBilde(g, { sizes: '(min-width: 900px) 560px, 100vw', cls: 'case-bilde__bilde' })}
             <figcaption class="case-bilde__tekst">

@@ -1,0 +1,126 @@
+{
+  "slug": "ungstemme",
+  "navn": "UngStemme",
+  "merke": "Prosjekt 0022",
+  "seo_tittel": "UngStemme, handlingsplanen til Tønsberg ungdomsråd | STØLE",
+  "seo_beskrivelse": "UngStemme samler stemmene til barn og unge i Tønsberg i ett dokument politikerne faktisk har lyst til å lese. Konsept og redaksjonell design av STØLE.",
+  "ingress": "Handlingsplanen til Tønsberg ungdomsråd. Stemmene til barn og unge fra hele kommunen, samlet i ett dokument politikerne faktisk har lyst til å lese. Det du ser her er ikke hele planen, bare noen utsnitt.",
+  "toppbilde": {
+    "bilde": "ungstemme-topp",
+    "bredder": [
+      950,
+      1900
+    ],
+    "alt": "Forsiden til UngStemme ved siden av et oppslag om kultur og fritid fra planen."
+  },
+  "fakta": [
+    {
+      "navn": "Kunde",
+      "tekst": "Tønsberg ungdomsråd, Tønsberg kommune"
+    },
+    {
+      "navn": "Bransje",
+      "tekst": "Offentlig sektor og ungdomsmedvirkning"
+    },
+    {
+      "navn": "Leveranse",
+      "tekst": "Konsept, redaksjonell design og layout"
+    },
+    {
+      "navn": "Rolle",
+      "tekst": "Folkevalgt rådsleder og designer"
+    }
+  ],
+  "innhold": [
+    {
+      "type": "tekst",
+      "tittel": "Bakgrunn",
+      "tekst": "Jeg har sittet i Tønsberg ungdomsråd i snart seks år, og vært folkevalgt rådsleder i de fleste av dem. Ungdomsrådet er et rådgivende organ. Vi uttaler oss om sakene til kommunen, uttalelsene blir lest opp og tatt til vurdering, men altfor sjelden endrer de noe. Jeg ville finne en måte å gjøre stemmen vår vanskeligere å overse."
+    },
+    {
+      "type": "tekst",
+      "tittel": "Utfordringen",
+      "tekst": "Politiske dokumenter er ofte lange og grå. De blir lagt fram, skumlest og glemt. Skulle meningene til barn og unge bli tatt på alvor, måtte de komme i et dokument som er lett å lese, lett å slå opp i og vanskelig å legge bort."
+    },
+    {
+      "type": "tekst",
+      "tittel": "Ideen",
+      "tekst": "UngStemme samler innspill direkte fra unge i hele kommunen, på alle områdene kommunen har ansvar for. Jeg laget den som et dokument som skal være sterkt både visuelt og fysisk, så politikerne ser hva barn og unge mener uten å måtte lete.",
+      "punkter": [
+        {
+          "navn": "Hvert tema sitt uttrykk",
+          "tekst": "Hvert område har sin egen farge og sitt eget bildespråk, med lag på lag av papir, bølger og husene i Tønsberg. Du vet hvor du er i planen bare ved å bla."
+        },
+        {
+          "navn": "Samme oppbygging hver gang",
+          "tekst": "Først hvorfor temaet betyr noe for unge, så hva ungdomsrådet vil at kommunen skal gjøre. Kort og tydelig, så det er lett å ta med seg inn i et møte."
+        }
+      ]
+    },
+    {
+      "type": "bilde",
+      "bilde": "ungstemme-oppslag",
+      "bredder": [
+        700,
+        1093
+      ],
+      "bredde": "full",
+      "alt": "Oppslag fra UngStemme om kultur og fritid, med tekst på venstre side og en illustrasjon i lag av papir på høyre side.",
+      "tekst": "Oppslaget om kultur og fritid."
+    },
+    {
+      "type": "poser",
+      "tittel": "Utsnitt fra planen",
+      "tekst": "Dette er ikke hele planen, bare noen utsnitt.",
+      "poser": [
+        {
+          "bilde": "ungstemme-forside",
+          "bredder": [
+            600,
+            832
+          ],
+          "navn": "Forsiden",
+          "tekst": "Navnet står stort og alene. Det skal være lett å kjenne igjen på et bord fullt av sakspapirer.",
+          "alt": "Forsiden til UngStemme, handlingsplanen til Tønsberg ungdomsråd."
+        },
+        {
+          "bilde": "ungstemme-side4",
+          "bredder": [
+            600,
+            1190
+          ],
+          "navn": "Kultur og fritid",
+          "tekst": "Den andre siden i hvert tema er lista over hva ungdomsrådet vil at kommunen skal gjøre. Punkt for punkt, så det er lett å ta med seg inn i et møte.",
+          "alt": "En side fra UngStemme om kultur og fritid, med lista over hva ungdomsrådet vil at kommunen skal gjøre."
+        },
+        {
+          "bilde": "ungstemme-bygg",
+          "bredder": [
+            400,
+            521
+          ],
+          "navn": "Bygg og identitet",
+          "tekst": "Siden handler om at Tønsberg skal se ut som Tønsberg, og ikke som en hvilken som helst by. Byen nederst på siden sier det samme uten ord.",
+          "alt": "En side fra UngStemme om bygg og identitet."
+        }
+      ]
+    },
+    {
+      "type": "tekst",
+      "tittel": "Mer enn et dokument",
+      "tekst": "UngStemme er også en ny måte å velge ungdomsrådet på. På Ungdomstinget samles unge fra hele kommunen til en konferanse med påfyll om demokrati og samfunn. Der vedtar de planen, og de velger selv hvem som skal representere barn og unge."
+    },
+    {
+      "type": "tekst",
+      "tittel": "Målet",
+      "tekst": "At UngStemme blir tatt opp som sak i kommunen, og at planen blir revidert og vedtatt på nytt på Ungdomstinget annethvert år. Da blir den et verktøy som faktisk brukes, ikke et dokument som blir liggende."
+    }
+  ],
+  "kreditering": [
+    {
+      "navn": "Konsept og design",
+      "tekst": "Simen Støle Skjelland, STØLE"
+    }
+  ],
+  "neste": "Har du et dokument som fortjener å bli lest? Fortell meg om det, så tar vi en gratis prat."
+}

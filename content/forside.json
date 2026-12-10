@@ -60,6 +60,16 @@
         "bilde": "lille-bonne",
         "bilde_alt": "De tre kaffeposene fra Lille Bønne side om side, hver i sin egen scene: Liberica mot mørk grønn vegg, Arabica mot lys rosa vegg og Robusta foran trepanel.",
         "lenke": "/arbeid/lille-bonne/"
+      },
+      {
+        "merke": "Prosjekt 0022",
+        "navn": "UngStemme",
+        "tekst": "UngStemme er handlingsplanen til Tønsberg ungdomsråd. Den samler innspill fra unge i hele kommunen, og jeg laget den så politikerne faktisk har lyst til å lese den. Hvert tema har sin egen farge og sitt eget bildespråk, og hver side er bygget opp likt: hvorfor det betyr noe, og hva vi vil at kommunen skal gjøre. Det du ser her er ikke hele planen, bare noen utsnitt.",
+        "fagfelt": "Offentlig sektor og ungdomsmedvirkning",
+        "leveranse": "Konsept, redaksjonell design og layout",
+        "bilde": "ungstemme",
+        "bilde_alt": "Forsiden til UngStemme ved siden av en side om kultur og fritid.",
+        "lenke": "/arbeid/ungstemme/"
       }
     ]
   },
