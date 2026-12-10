@@ -328,7 +328,8 @@ export const forside = (ctx, c) => {
             : p.bilde === 'nordhagen'
               ? picture({ name: 'nordhagen', widths: [800, 1200, 1600], sizes: '(min-width: 760px) 48vw, 100vw', alt: p.bilde_alt, w: 1600, h: 1200 })
               : bredderFor(`case-${p.bilde}`).length >= 2
-                ? picture({ name: `case-${p.bilde}`, widths: bredderFor(`case-${p.bilde}`).slice(-2), sizes: '(min-width: 760px) 48vw, 100vw', alt: p.bilde_alt, w: 607, h: 582 })
+                ? picture({ name: `case-${p.bilde}`, widths: bredderFor(`case-${p.bilde}`).slice(-2), sizes: '(min-width: 760px) 48vw, 100vw', alt: p.bilde_alt,
+                    ...(([w, h]) => ({ w, h }))(jpgStorrelse(fs.readFileSync(path.join(root, 'src/img', `case-${p.bilde}-${bredderFor(`case-${p.bilde}`).slice(-1)[0]}.jpg`)))) })
                 : `<img src="/i/bauta.svg" alt="${esc(p.bilde_alt)}" width="624" height="624" loading="lazy">`}
         </div>
         <div class="case__meta">

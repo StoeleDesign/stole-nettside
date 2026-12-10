@@ -1036,3 +1036,8 @@ fieldset.brief__felt > legend { margin-bottom: 10px; }
 @media (max-width: 759px) {
   .case-punkter { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Kortet til Lille Bønne: tre poser side om side trenger et bredere format enn de andre kortene */
+.case__pic--lille-bonne { aspect-ratio: 4 / 3; }
+.case__pic--lille-bonne img, .case__pic--lille-bonne picture { object-position: 50% 50%; }
+@media (max-width: 759px) { .case__pic--lille-bonne { aspect-ratio: 4 / 3; } }
