@@ -976,9 +976,11 @@ fieldset.brief__felt > legend { margin-bottom: 10px; }
    ========================================================= */
 .case__lenke { margin-top: 22px; color: var(--cream); }
 
-.s-case-topp { background: var(--wine); }
-.s-case-topp__bilde, .s-case-topp__bilde img { display: block; width: 100%; }
-.s-case-topp__bilde img { height: min(80vh, 56.25vw); min-height: 280px; object-fit: cover; object-position: 50% 58%; }
+.s-case-topp { background: var(--wine); padding: clamp(24px, 4vw, 56px) var(--gutter) 0; }
+/* Bildet vises helt (ingen beskjæring) og aldri større enn originalen, så det holder seg skarpt */
+.s-case-topp__bilde { display: block; max-width: 2100px; margin: 0 auto; }
+.s-case-topp__bilde img { display: block; width: 100%; height: auto; }
+.s-case-intro .tag { color: var(--blue); border-color: var(--blue); }
 
 .s-case-intro { --bg: var(--wine); background: var(--wine); padding: clamp(56px, 6vw, 88px) 0 clamp(120px, 12vw, 170px); }
 .s-case-intro__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); gap: 48px clamp(40px, 8vw, 120px); align-items: end; }
@@ -1009,7 +1011,7 @@ fieldset.brief__felt > legend { margin-bottom: 10px; }
   .s-case-tekst__rad { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 759px) {
-  .s-case-topp__bilde img { height: auto; aspect-ratio: 3 / 2; object-position: 50% 50%; }
+  .s-case-topp { padding: 0; }
   .case-bilde, .case-bilde--flip { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .case-bilde--flip .case-bilde__bilde { order: 0; }
   .case-bilde--flip .case-bilde__tekst { justify-self: start; }

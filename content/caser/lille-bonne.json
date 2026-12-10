@@ -6,12 +6,12 @@
   "seo_beskrivelse": "Emballasje og identitet for Lille Bønne, et lite lokalt kaffebrenneri og kaffebar. Hver kaffe fikk sin egen personlighet, tegnet i art deco.",
   "ingress": "Et lite, lokalt kaffebrenneri som ville presentere kaffene sine på en mer personlig og morsom måte. Tre kaffer, tre kvinner.",
   "toppbilde": {
-    "bilde": "lille-bonne-hero",
+    "bilde": "lille-bonne-trio",
     "bredder": [
-      800,
-      1344
+      1050,
+      2100
     ],
-    "alt": "Tre kaffeposer i brunt papir fra Lille Bønne side om side på et trebord: Liberica i mørkt grønt, Arabica i rosa og Robusta i rustrødt, hver med en illustrert kvinne i hatt."
+    "alt": "De tre kaffeposene fra Lille Bønne side om side, hver i sin egen scene: Liberica mot en mørk grønn vegg, Arabica mot en lys rosa vegg med kaffebær, og Robusta foran mørkt trepanel. Hver etikett viser en illustrert kvinne i hatt."
   },
   "fakta": [
     {
