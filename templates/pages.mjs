@@ -60,6 +60,9 @@ const brodsmuler = (site, sti) => ({
 // Eget delingsbilde hvis src/img/og-<navn>.jpg finnes, ellers det felles
 // Prosjekttavle (collage fra designmanualen) hvis src/img/case-<navn>-1200.jpg finnes
 const harTavle = (navn) => fs.existsSync(path.join(root, 'src/img', `case-${navn}-1200.jpg`));
+// Bredder som finnes av et bilde i src/img (<navn>-<bredde>.jpg), minst først
+const bredderFor = (navn) => fs.readdirSync(path.join(root, 'src/img'))
+  .map((f) => (f.match(new RegExp(`^${navn}-(\\d+)\\.jpg$`)) || [])[1]).filter(Boolean).map(Number).sort((a, b) => a - b);
 const ogFor = (navn) => (fs.existsSync(path.join(root, 'src/img', `og-${navn}.jpg`)) ? `og-${navn}.jpg` : 'og.jpg');
 // Tjenesteområdet (kommuner/byer i site.json) som strukturerte data
 const omrader = (site) => (site.tjenesteomrade || []).filter(Boolean).map((name) => ({ '@type': 'AdministrativeArea', name }));
@@ -324,13 +327,16 @@ export const forside = (ctx, c) => {
             ? picture({ name: `case-${p.bilde}`, widths: [800, 1200, 1600, 2400], sizes: '(min-width: 760px) 48vw, 100vw', alt: p.bilde_alt, w: 1600, h: 1534 })
             : p.bilde === 'nordhagen'
               ? picture({ name: 'nordhagen', widths: [800, 1200, 1600], sizes: '(min-width: 760px) 48vw, 100vw', alt: p.bilde_alt, w: 1600, h: 1200 })
-              : `<img src="/i/bauta.svg" alt="${esc(p.bilde_alt)}" width="624" height="624" loading="lazy">`}
+              : bredderFor(`case-${p.bilde}`).length >= 2
+                ? picture({ name: `case-${p.bilde}`, widths: bredderFor(`case-${p.bilde}`).slice(-2), sizes: '(min-width: 760px) 48vw, 100vw', alt: p.bilde_alt, w: 607, h: 582 })
+                : `<img src="/i/bauta.svg" alt="${esc(p.bilde_alt)}" width="624" height="624" loading="lazy">`}
         </div>
         <div class="case__meta">
           <p class="tag">${esc(p.merke)}</p>
           <h3 class="case__title" id="case-${i}">${esc(p.navn)}</h3>
           <p class="case__text">${inline(p.tekst)}</p>
           <dl class="facts case__facts"><dt>Fagfelt</dt><dd>${esc(p.fagfelt)}</dd><dt>Leveranse</dt><dd>${esc(p.leveranse)}</dd></dl>
+          ${p.lenke ? `<a class="textlink case__lenke" href="${esc(p.lenke)}" aria-label="Se hele casen: ${esc(p.navn)}">Se hele casen</a>` : ''}
         </div>
       </article>`).join('')}
     </section>
@@ -637,6 +643,87 @@ export const pakke = (ctx, t, p) => {
   };
   return layout(ctx, { title: p.seo_tittel || `${p.navn} – STØLE`, description: p.seo_beskrivelse, path: `/tjenester/${p.slug}/`, body, bodyClass: 'page-sub',
     ld: [tjeneste, brodsmuler(site, sti)], ogImage: ogFor(p.slug), ogAlt: `${p.navn} – ${p.naar}` });
+};
+
+/* ---------- Case (mal for alle caser i content/caser/) ----------
+   Toppbilde, tittel og fakta, korte tekstavsnitt, så store bilder etter hverandre.
+   Ordmerke og illustrasjoner vises bare når bildene finnes. */
+const caseBilde = (b, { sizes, eager = false, cls = '' }) => {
+  if (!b || !b.bilde) return '';
+  const widths = (b.bredder && b.bredder.length >= 2 ? b.bredder : bredderFor(b.bilde)).slice(-2);
+  if (widths.length < 2) return '';
+  const stor = widths[1];
+  const [w, h] = (() => {
+    try { const buf = fs.readFileSync(path.join(root, 'src/img', `${b.bilde}-${stor}.jpg`)); return jpgStorrelse(buf); } catch { return [stor, stor]; }
+  })();
+  return picture({ name: b.bilde, widths, sizes, alt: b.alt || '', cls, w, h, eager });
+};
+// Leser bredde og høyde fra en JPG, så bildet får riktig plass før det er lastet
+const jpgStorrelse = (buf) => {
+  let i = 2;
+  while (i < buf.length) {
+    const m = buf[i + 1]; const len = buf.readUInt16BE(i + 2);
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [buf.readUInt16BE(i + 7), buf.readUInt16BE(i + 5)];
+    i += 2 + len;
+  }
+  return [0, 0];
+};
+
+export const caseside = (ctx, c) => {
+  const { site } = ctx;
+  const url = `/arbeid/${c.slug}/`;
+  const logo = caseBilde(c.logo, { sizes: '(min-width: 900px) 560px, 90vw' });
+  const illu = caseBilde(c.illustrasjoner, { sizes: '(min-width: 1240px) 1160px, 100vw' });
+  const body = `
+    <section class="s-case-topp" aria-label="Toppbilde">
+      ${caseBilde(c.toppbilde, { sizes: '100vw', eager: true, cls: 's-case-topp__bilde' })}
+    </section>
+
+    <section class="s-case-intro" aria-labelledby="side-tittel">
+      <div class="wrap s-case-intro__grid">
+        <div>
+          <nav class="crumbs" aria-label="Brødsmuler"><ol><li><a href="/">Forside</a></li><li><a href="/#arbeid">Arbeid</a></li><li><span aria-current="page">${esc(c.navn)}</span></li></ol></nav>
+          <p class="tag">${esc(c.merke)}</p>
+          <h1 class="display display--hero s-case-intro__tittel" id="side-tittel">${esc(c.navn)}</h1>
+          <p class="s-pagehero__lead s-case-intro__lead">${inline(c.ingress)}</p>
+        </div>
+        <dl class="facts case__facts s-case-intro__fakta">
+          ${(c.fakta || []).map((f) => `<dt>${esc(f.navn)}</dt><dd>${inline(f.tekst)}</dd>`).join('')}
+        </dl>
+      </div>
+    </section>
+
+    <section class="s-case-tekst" aria-label="Om prosjektet">
+      ${edge('peak')}
+      <div class="wrap">
+        ${(c.seksjoner || []).map((x, i) => `<div class="s-case-tekst__rad">
+          <h2 class="label label--caps label--wine" id="del-${i + 1}">${esc(x.tittel)}</h2>
+          <div class="serif-body serif-body--lg">${paras(x.tekst)}</div>
+        </div>`).join('')}
+      </div>
+    </section>
+
+    <section class="s-case-galleri" aria-label="Bilder fra prosjektet">
+      <div class="wrap">
+        ${(c.galleri || []).map((g, i) => `<figure class="case-bilde${i % 2 ? ' case-bilde--flip' : ''}">
+          ${caseBilde(g, { sizes: '(min-width: 900px) 52vw, 100vw', cls: 'case-bilde__bilde' })}
+          <figcaption class="case-bilde__tekst"><span class="case-bilde__navn">${esc(g.navn)}.</span> ${inline(g.tekst)}</figcaption>
+        </figure>`).join('')}
+        ${logo ? `<figure class="case-ordmerke">${logo}${c.logo.tekst ? `<figcaption class="case-bilde__tekst">${inline(c.logo.tekst)}</figcaption>` : ''}</figure>` : ''}
+        ${illu ? `<figure class="case-bred">${illu}${c.illustrasjoner.tekst ? `<figcaption class="case-bilde__tekst">${inline(c.illustrasjoner.tekst)}</figcaption>` : ''}</figure>` : ''}
+        <p class="s-case-galleri__tilbake"><a class="textlink" href="/#arbeid">Se mer arbeid</a></p>
+      </div>
+    </section>
+
+    ${kontakt(ctx, { lead: c.neste })}`;
+  const sti = [{ navn: 'Forside', url: '/' }, { navn: 'Arbeid', url: '/#arbeid' }, { navn: c.navn, url }];
+  const verk = {
+    '@context': 'https://schema.org', '@type': 'CreativeWork', name: c.navn, description: c.seo_beskrivelse, url: `${site.url}${url}`,
+    inLanguage: 'nb-NO', creator: { '@type': 'ProfessionalService', '@id': `${site.url}/#virksomhet`, name: site.navn, url: `${site.url}/` },
+    ...(c.toppbilde && c.toppbilde.bilde ? { image: `${site.url}/img/${c.toppbilde.bilde}-${(c.toppbilde.bredder || [])[1]}.jpg` } : {}),
+  };
+  return layout(ctx, { title: c.seo_tittel || `${c.navn} | STØLE`, description: c.seo_beskrivelse, path: url, body, bodyClass: 'page-sub page-case',
+    ld: [verk, brodsmuler(site, sti)], ogImage: ogFor(c.slug), ogAlt: c.toppbilde ? c.toppbilde.alt : c.navn });
 };
 
 /* ---------- Personvern ---------- */

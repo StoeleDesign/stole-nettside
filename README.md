@@ -66,3 +66,10 @@ DNS hos Uniweb for `xn--stle-hra.com` (støle.com):
 E-postoppføringene (MX, SPF og DMARC) og Google-verifiseringen skal stå urørt.
 
 Sikkerhet: GitHub Pages kan ikke sette egne HTTP-overskrifter, så innholdssikkerhet (CSP) og referrer-regler ligger som `<meta>` i hver side, og `main.js` hindrer at siden vises inni andre sider.
+
+## Ny case i porteføljen
+
+1. Kopier `content/caser/lille-bonne.json` til en ny fil og bytt ut tekst og bildenavn. Siden blir `støle.com/arbeid/<slug>/`.
+2. Legg bildene i `src/img` som `<navn>-<bredde>.jpg`, `.webp` og `.avif`, i to bredder (mobil og desktop). Bredden skrives i `bredder`.
+3. Kortet på forsiden legges inn under «Utvalgt arbeid» i `content/forside.json`, med `lenke` til casen og kortbildet som `case-<navn>-<bredde>`.
+4. Ordmerke og stort sluttbilde vises bare når bildene finnes.

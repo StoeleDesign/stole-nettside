@@ -52,7 +52,7 @@ content:
           - name: prosjekter
             label: Prosjekter
             type: object
-            list: { min: 2, max: 2 }
+            list: { min: 1, max: 12 }
             fields:
               - { name: merke, label: Merkelapp, type: string }
               - { name: navn, label: Navn, type: string }
@@ -61,6 +61,7 @@ content:
               - { name: leveranse, label: Leveranse, type: string }
               - { name: bilde_alt, label: Beskrivelse av bildet, type: string }
               - { name: bilde, label: Bilde, type: string, hidden: true }
+              - { name: lenke, label: "Lenke til hele casen (for eksempel /arbeid/lille-bonne/)", type: string }
       - name: prosess
         label: Slik jobber vi sammen
         type: object
@@ -321,3 +322,66 @@ content:
         fields:
           - { name: tittel, label: Overskrift, type: string }
           - { name: tekst, label: Tekst, type: text }
+
+  # Én fil per case. Siden blir støle.com/arbeid/<adresse>/. Kopier en fil for å lage en ny case.
+  # Bildene ligger i src/img som <navn>-<bredde>.jpg/.webp/.avif (to bredder, minst først).
+  - name: caser
+    label: Caser
+    type: collection
+    path: content/caser
+    format: json
+    fields:
+      - { name: navn, label: Navn, type: string }
+      - { name: slug, label: Adresse (små bokstaver uten æ ø å), type: string }
+      - { name: merke, label: Merkelapp, type: string }
+      - { name: seo_tittel, label: Tittel i Google og nettleserfanen, type: string }
+      - { name: seo_beskrivelse, label: Beskrivelse i Google, type: text }
+      - { name: ingress, label: Ingress, type: text }
+      - name: toppbilde
+        label: Toppbilde
+        type: object
+        fields:
+          - { name: bilde, label: Bildenavn, type: string }
+          - { name: bredder, label: Bredder, type: number, list: true, hidden: true }
+          - { name: alt, label: Beskrivelse av bildet (for skjermlesere), type: text }
+      - name: fakta
+        label: Fakta
+        type: object
+        list: true
+        fields:
+          - { name: navn, label: Navn, type: string }
+          - { name: tekst, label: Tekst, type: string }
+      - name: seksjoner
+        label: Tekstavsnitt
+        type: object
+        list: true
+        fields:
+          - { name: tittel, label: Overskrift, type: string }
+          - { name: tekst, label: Tekst, type: text, description: "Tom linje gir nytt avsnitt." }
+      - name: galleri
+        label: Bilder med tekst
+        type: object
+        list: true
+        fields:
+          - { name: bilde, label: Bildenavn, type: string }
+          - { name: bredder, label: Bredder, type: number, list: true, hidden: true }
+          - { name: navn, label: Navn, type: string }
+          - { name: tekst, label: Tekst, type: text }
+          - { name: alt, label: Beskrivelse av bildet (for skjermlesere), type: text }
+      - name: logo
+        label: Ordmerke (vises når bildet finnes)
+        type: object
+        fields:
+          - { name: bilde, label: Bildenavn, type: string }
+          - { name: bredder, label: Bredder, type: number, list: true, hidden: true }
+          - { name: tekst, label: Tekst under, type: text }
+          - { name: alt, label: Beskrivelse av bildet (for skjermlesere), type: text }
+      - name: illustrasjoner
+        label: Stort bilde til slutt (vises når bildet finnes)
+        type: object
+        fields:
+          - { name: bilde, label: Bildenavn, type: string }
+          - { name: bredder, label: Bredder, type: number, list: true, hidden: true }
+          - { name: tekst, label: Tekst under, type: text }
+          - { name: alt, label: Beskrivelse av bildet (for skjermlesere), type: text }
+      - { name: neste, label: Tekst i kontaktfeltet nederst, type: text }

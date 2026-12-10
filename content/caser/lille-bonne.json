@@ -1,0 +1,68 @@
+{
+  "slug": "lille-bonne",
+  "navn": "Lille Bønne",
+  "merke": "Prosjekt 0021",
+  "seo_tittel": "Lille Bønne: emballasje og identitet for et kaffebrenneri | STØLE",
+  "seo_beskrivelse": "Ordmerke, emballasje og illustrasjoner for Lille Bønne, et lite lokalt kaffebrenneri og kaffebar. Tre kaffer, tre kvinner tegnet i art deco.",
+  "ingress": "Emballasje og identitet for et lite, lokalt kaffebrenneri og kaffebar. Tre kaffer, tre kvinner.",
+  "toppbilde": {
+    "bilde": "lille-bonne-hero",
+    "bredder": [800, 1344],
+    "alt": "Tre kaffeposer i brunt papir fra Lille Bønne på et trebord: Liberica i mørkt grønt, Arabica i rosa og Robusta i rustrødt, hver med en illustrert kvinne i hatt. En kopp kaffe står foran."
+  },
+  "fakta": [
+    { "navn": "Kunde", "tekst": "Lille Bønne (selvinitiert konsept, fiktiv kunde)" },
+    { "navn": "Leveranse", "tekst": "Ordmerke, emballasje, illustrasjonsstil og fargesystem" },
+    { "navn": "År", "tekst": "2026" }
+  ],
+  "seksjoner": [
+    {
+      "tittel": "Oppdraget",
+      "tekst": "Oppdraget var å lage nye etiketter til de tre kaffesortene, og utvikle dem til en hel merkevare. Posene skulle fungere hver for seg i hylla, og sammen som én familie."
+    },
+    {
+      "tittel": "Utfordringen",
+      "tekst": "Kaffeposer ligner ofte på hverandre: brunt papir, en etikett, et land og noen smaksnotater. For et lite brenneri som også er byens kaffebar, er posen ofte det første kunden tar med seg hjem. Den må være lett å huske, og lett å velge riktig fra."
+    },
+    {
+      "tittel": "Ideen",
+      "tekst": "Hver kaffe fikk sin egen personlighet. Smaken er oversatt til en kvinne tegnet i art deco, inspirert av plakater og emballasje fra trettitallet. Du ser hvilken kaffe det er på holdningen hennes, før du leser navnet."
+    }
+  ],
+  "galleri": [
+    {
+      "bilde": "lille-bonne-liberica",
+      "bredder": [600, 863],
+      "navn": "Liberica",
+      "tekst": "Sjelden, røykaktig og eksklusiv. Hun gjemmer seg under hatten.",
+      "alt": "Posen med Liberica mot en mørk grønn vegg. Etiketten viser en kvinne i stor hatt og høy krage som skjuler ansiktet, med detaljer i gull."
+    },
+    {
+      "bilde": "lille-bonne-arabica",
+      "bredder": [600, 863],
+      "navn": "Arabica",
+      "tekst": "Mild, søt og aromatisk, den mest kjente av de tre. Hun lener hodet bakover og nyter.",
+      "alt": "Posen med Arabica mot en lys rosa vegg, med kaffebær på en grein ved siden av. Etiketten viser en smilende kvinne i hatt som lener hodet bakover, foran rosa stråler."
+    },
+    {
+      "bilde": "lille-bonne-robusta",
+      "bredder": [600, 863],
+      "navn": "Robusta",
+      "tekst": "Kraftig, bitter og fyldig. Hun står rak i profil, og vet hva hun vil.",
+      "alt": "Posen med Robusta mot en vegg av mørkt trepanel. Etiketten viser en kvinne i dress og hatt sett i profil, i brune og rustrøde farger."
+    }
+  ],
+  "logo": {
+    "bilde": "",
+    "bredder": [600, 1200],
+    "tekst": "",
+    "alt": ""
+  },
+  "illustrasjoner": {
+    "bilde": "",
+    "bredder": [800, 1600],
+    "tekst": "",
+    "alt": ""
+  },
+  "neste": "Trenger produktene dine å skille seg ut i hylla? Fortell meg om bedriften din, så tar vi en gratis prat."
+}

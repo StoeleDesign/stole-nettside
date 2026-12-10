@@ -48,7 +48,18 @@
         "fagfelt": "Landskap, hage og utemiljø",
         "leveranse": "Logo, sekundærlogo, palett, typografi og designmanual",
         "bilde": "nordhagen",
-        "bilde_alt": "Nordhagen-identiteten: logoen med kompassrosen og fargepaletten på skoggrønt, visittkort og et profilert byggegjerde."
+        "bilde_alt": "Nordhagen-identiteten: logoen med kompassrosen og fargepaletten på skoggrønt, visittkort og et profilert byggegjerde.",
+        "lenke": ""
+      },
+      {
+        "merke": "Prosjekt 0021",
+        "navn": "Lille Bønne",
+        "tekst": "Et lite kaffebrenneri trenger poser som er lette å huske, og lette å velge riktig fra. Derfor fikk hver kaffe sin egen kvinne, tegnet i art deco. Du ser hvilken kaffe det er før du leser navnet. Et selvinitiert prosjekt for et tenkt firma.",
+        "fagfelt": "Kaffebrenneri og kaffebar",
+        "leveranse": "Ordmerke, emballasje, illustrasjonsstil og fargesystem",
+        "bilde": "lille-bonne",
+        "bilde_alt": "Utsnitt av de tre kaffeposene fra Lille Bønne, med Arabica i midten.",
+        "lenke": "/arbeid/lille-bonne/"
       }
     ]
   },

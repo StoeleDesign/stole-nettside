@@ -88,6 +88,15 @@ write('/tjenester/', T.tjenesteoversikt(ctx, tjenester), { kilder: [...felles, '
 for (const p of tjenester.pakker) write(`/tjenester/${p.slug}/`, T.pakke(ctx, tjenester, p), { kilder: [...felles, 'content/tjenester.json'] });
 write('/start/', T.startside(ctx, start), { kilder: [...felles, 'content/start.json'] });
 write('/veien-videre/', T.veienVidere(ctx, start), { noindex: true });
+// Caser: én side per fil i content/caser/
+const caseDir = path.join(root, 'content', 'caser');
+if (fs.existsSync(caseDir)) {
+  for (const f of fs.readdirSync(caseDir).filter((x) => x.endsWith('.json')).sort()) {
+    const c = JSON.parse(fs.readFileSync(path.join(caseDir, f), 'utf8'));
+    c.slug = c.slug ? slugify(c.slug) : slugify(c.navn);
+    write(`/arbeid/${c.slug}/`, T.caseside(ctx, c), { kilder: [...felles, `content/caser/${f}`] });
+  }
+}
 write('/personvern/', T.personvern(ctx, personvern), { kilder: [...felles, 'content/personvern.json'] });
 write('/404.html', T.ikkeFunnet(ctx), { noindex: true });
 
