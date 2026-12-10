@@ -24,7 +24,7 @@
     },
     {
       "navn": "Leveranse",
-      "tekst": "Ordmerke, emballasje, illustrasjonsstil og fargesystem"
+      "tekst": "Ordmerke, emballasje, illustrasjonsstil, fargesystem og sosiale medier"
     },
     {
       "navn": "År",
@@ -151,6 +151,21 @@
           ]
         }
       ]
+    },
+    {
+      "type": "tekst",
+      "tittel": "Sosiale medier",
+      "tekst": "En merkevare lever ikke bare på posen. Jeg tegnet også hvordan Lille Bønne kunne sett ut på Instagram. Varme brunfarger, mye kaffe og bønner, og posene spredt utover feeden så de dukker opp jevnlig uten å ta over. Logoen står i profilbildet, og høydepunktene har hver sin latte art, så selv de små rundingene hører til samme familie."
+    },
+    {
+      "type": "bilde",
+      "bilde": "lille-bonne-instagram",
+      "bredder": [
+        700,
+        1340
+      ],
+      "alt": "Instagramprofilen til Lille Bønne med logoen i profilbildet, fire høydepunkter med latte art og et rutenett med bilder av kaffebaren, bønner, kaffebær og posene Robusta og Arabica.",
+      "tekst": "Slik Instagramprofilen til Lille Bønne kunne sett ut."
     },
     {
       "type": "tekst",
