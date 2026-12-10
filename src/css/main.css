@@ -986,23 +986,22 @@ fieldset.brief__felt > legend { margin-bottom: 10px; }
 .s-case-intro__lead { margin-top: 28px; }
 .facts.case__facts.s-case-intro__fakta { margin-top: 0; }
 
-.s-case-tekst { --bg: var(--sand); --focus: var(--wine); position: relative; background: var(--sand); color: var(--ink); padding: clamp(48px, 6vw, 80px) 0 clamp(16px, 2vw, 24px); }
+.s-case-tekst { --bg: var(--sand); --focus: var(--wine); position: relative; background: var(--sand); color: var(--ink); padding: clamp(48px, 6vw, 80px) 0 clamp(150px, 15vw, 220px); }
 .s-case-tekst__rad { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 720px); gap: 10px clamp(32px, 8vw, 120px); padding: clamp(32px, 3.5vw, 48px) 0; border-top: 1px solid rgba(90, 26, 38, .16); }
 .s-case-tekst__rad:first-child { border-top: 0; padding-top: 0; }
 .s-case-tekst__rad .label { margin: 7px 0 0; }
 
-.s-case-galleri { --bg: var(--sand); --focus: var(--wine); background: var(--sand); color: var(--ink); padding: clamp(56px, 7vw, 110px) 0 clamp(150px, 15vw, 220px); }
 .case-bilde { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; margin: 0; }
 .case-bilde + .case-bilde { margin-top: clamp(80px, 11vw, 160px); }
 .case-bilde--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); }
 .case-bilde--flip .case-bilde__bilde { order: 2; }
 .case-bilde--flip .case-bilde__tekst { justify-self: end; }
-.case-bilde__bilde img, .case-ordmerke img, .case-bred img { display: block; width: 100%; height: auto; }
+.case-bilde__bilde img, .case-stor img, .case-bred img { display: block; width: 100%; height: auto; }
 .case-bilde__tekst { max-width: 19em; padding-bottom: 6px; font-family: var(--serif); font-size: clamp(1.1875rem, 1.05rem + .5vw, 1.375rem); line-height: 1.6; color: var(--ink); }
 .case-bilde__navn { font-weight: 600; color: var(--wine); }
-.case-ordmerke { max-width: 560px; margin: clamp(96px, 12vw, 170px) auto 0; text-align: center; }
+.case-stor { max-width: 760px; margin: clamp(80px, 10vw, 140px) auto 0; text-align: center; }
 .case-bred { margin: clamp(96px, 12vw, 170px) 0 0; }
-.case-ordmerke .case-bilde__tekst, .case-bred .case-bilde__tekst { margin: 22px auto 0; text-align: center; }
+.case-stor .case-bilde__tekst, .case-bred .case-bilde__tekst { margin: 22px auto 0; text-align: center; }
 .s-case-galleri__tilbake { margin-top: clamp(80px, 10vw, 140px); text-align: center; color: var(--wine); }
 
 @media (max-width: 900px) {
@@ -1015,4 +1014,23 @@ fieldset.brief__felt > legend { margin-bottom: 10px; }
   .case-bilde--flip .case-bilde__bilde { order: 0; }
   .case-bilde--flip .case-bilde__tekst { justify-self: start; }
   .case-bilde + .case-bilde { margin-top: 64px; }
+}
+
+/* Casemal: punkter i et tekstavsnitt, posene med farger, kreditering */
+.case-punkter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 48px); margin: 28px 0 0; padding-top: 24px; border-top: 1px solid rgba(90, 26, 38, .16); }
+.case-punkter dt { font-family: var(--sans); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--wine); }
+.case-punkter dd { margin: 6px 0 0; line-height: 1.65; color: var(--ink); }
+.case-poser { padding: clamp(56px, 7vw, 110px) 0 clamp(64px, 8vw, 120px); border-top: 1px solid rgba(90, 26, 38, .16); }
+.case-poser__tittel { margin: 0 0 clamp(40px, 5vw, 64px); }
+.case-poser + .s-case-tekst__rad { border-top: 1px solid rgba(90, 26, 38, .16); }
+.farger { display: grid; grid-template-columns: repeat(2, max-content); gap: 14px 28px; list-style: none; margin: 22px 0 0; padding: 0; font-family: var(--sans); font-size: .8125rem; line-height: 1.3; }
+.farger li { display: grid; grid-template-columns: auto auto; column-gap: 9px; align-items: center; }
+.farger__prikk { grid-row: span 2; width: 26px; height: 26px; }
+.farger__navn { color: var(--ink); font-weight: 600; }
+.farger__hex { color: var(--ink-muted); letter-spacing: .04em; }
+.case-kreditering { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: clamp(72px, 9vw, 120px) 0 0; padding-top: 22px; border-top: 1px solid rgba(90, 26, 38, .16); font-size: .9375rem; }
+.case-kreditering dt { font-family: var(--sans); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--wine); }
+.case-kreditering dd { margin: 4px 0 0; color: var(--ink); }
+@media (max-width: 759px) {
+  .case-punkter { grid-template-columns: minmax(0, 1fr); }
 }

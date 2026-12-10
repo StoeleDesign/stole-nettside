@@ -672,8 +672,38 @@ const jpgStorrelse = (buf) => {
 export const caseside = (ctx, c) => {
   const { site } = ctx;
   const url = `/arbeid/${c.slug}/`;
-  const logo = caseBilde(c.logo, { sizes: '(min-width: 900px) 560px, 90vw' });
-  const illu = caseBilde(c.illustrasjoner, { sizes: '(min-width: 1240px) 1160px, 100vw' });
+  let nr = 0;
+  // Innholdet bygges av blokker i rekkefølge: tekst, poser (bilder med tekst og farger) og bilde
+  const blokk = (x) => {
+    if (x.type === 'tekst') {
+      nr += 1;
+      return `<div class="s-case-tekst__rad">
+          <h2 class="label label--caps label--wine" id="del-${nr}">${esc(x.tittel)}</h2>
+          <div>
+            <div class="serif-body serif-body--lg">${paras(x.tekst)}</div>
+            ${(x.punkter || []).length ? `<dl class="case-punkter">${x.punkter.map((y) => `<div><dt>${esc(y.navn)}</dt><dd>${inline(y.tekst)}</dd></div>`).join('')}</dl>` : ''}
+          </div>
+        </div>`;
+    }
+    if (x.type === 'poser') {
+      nr += 1;
+      return `<div class="case-poser">
+          ${x.tittel ? `<h2 class="label label--caps label--wine case-poser__tittel" id="del-${nr}">${esc(x.tittel)}</h2>` : ''}
+          ${(x.poser || []).map((g, i) => `<figure class="case-bilde${i % 2 ? ' case-bilde--flip' : ''}">
+            ${caseBilde(g, { sizes: '(min-width: 900px) 560px, 100vw', cls: 'case-bilde__bilde' })}
+            <figcaption class="case-bilde__tekst">
+              <span class="case-bilde__navn">${esc(g.navn)}.</span> ${inline(g.tekst)}
+              ${(g.farger || []).length ? `<ul class="farger" aria-label="Farger på etiketten til ${esc(g.navn)}">${g.farger.map((f) => `<li><svg class="farger__prikk" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="12.5" fill="${esc(f.hex)}" stroke="rgba(42,36,33,.18)"/></svg><span class="farger__navn">${esc(f.navn)}</span><span class="farger__hex">${esc(f.hex.toUpperCase())}</span></li>`).join('')}</ul>` : ''}
+            </figcaption>
+          </figure>`).join('')}
+        </div>`;
+    }
+    if (x.type === 'bilde') {
+      const bilde = caseBilde(x, { sizes: x.bredde === 'full' ? '(min-width: 1240px) 1160px, 100vw' : '(min-width: 900px) 760px, 100vw' });
+      return bilde ? `<figure class="${x.bredde === 'full' ? 'case-bred' : 'case-stor'}">${bilde}${x.tekst ? `<figcaption class="case-bilde__tekst">${inline(x.tekst)}</figcaption>` : ''}</figure>` : '';
+    }
+    return '';
+  };
   const body = `
     <section class="s-case-topp" aria-label="Toppbilde">
       ${caseBilde(c.toppbilde, { sizes: '100vw', eager: true, cls: 's-case-topp__bilde' })}
@@ -696,21 +726,8 @@ export const caseside = (ctx, c) => {
     <section class="s-case-tekst" aria-label="Om prosjektet">
       ${edge('peak')}
       <div class="wrap">
-        ${(c.seksjoner || []).map((x, i) => `<div class="s-case-tekst__rad">
-          <h2 class="label label--caps label--wine" id="del-${i + 1}">${esc(x.tittel)}</h2>
-          <div class="serif-body serif-body--lg">${paras(x.tekst)}</div>
-        </div>`).join('')}
-      </div>
-    </section>
-
-    <section class="s-case-galleri" aria-label="Bilder fra prosjektet">
-      <div class="wrap">
-        ${(c.galleri || []).map((g, i) => `<figure class="case-bilde${i % 2 ? ' case-bilde--flip' : ''}">
-          ${caseBilde(g, { sizes: '(min-width: 900px) 52vw, 100vw', cls: 'case-bilde__bilde' })}
-          <figcaption class="case-bilde__tekst"><span class="case-bilde__navn">${esc(g.navn)}.</span> ${inline(g.tekst)}</figcaption>
-        </figure>`).join('')}
-        ${logo ? `<figure class="case-ordmerke">${logo}${c.logo.tekst ? `<figcaption class="case-bilde__tekst">${inline(c.logo.tekst)}</figcaption>` : ''}</figure>` : ''}
-        ${illu ? `<figure class="case-bred">${illu}${c.illustrasjoner.tekst ? `<figcaption class="case-bilde__tekst">${inline(c.illustrasjoner.tekst)}</figcaption>` : ''}</figure>` : ''}
+        ${(c.innhold || []).map(blokk).join('')}
+        ${(c.kreditering || []).length ? `<dl class="case-kreditering">${c.kreditering.map((k) => `<div><dt>${esc(k.navn)}</dt><dd>${inline(k.tekst)}</dd></div>`).join('')}</dl>` : ''}
         <p class="s-case-galleri__tilbake"><a class="textlink" href="/#arbeid">Se mer arbeid</a></p>
       </div>
     </section>
